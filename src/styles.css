@@ -1,3 +1,115 @@
 /* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+
+/* ──────────────────────────────────────────────
+  THEME COMPLETO - TAILWIND v4.1 (CSS-FIRST)
+  Basado en paleta Royal Blue
+  ────────────────────────────────────────────── */
+@theme {
+  /* ──────── COLORS ──────── */
+  --color-royal-blue-50:  #f0f4fe;
+  --color-royal-blue-100: #dde5fc;
+  --color-royal-blue-200: #c3d2fa;
+  --color-royal-blue-300: #99b6f7;
+  --color-royal-blue-400: #6990f1;
+  --color-royal-blue-500: #476beb;
+  --color-royal-blue-600: #314bdf;
+  --color-royal-blue-700: #2839cd;
+  --color-royal-blue-800: #2731a6;
+  --color-royal-blue-900: #242e84;
+  --color-royal-blue-950: #1b1f50;
+
+  /* Grays suaves que combinan con Royal Blue */
+  --color-gray-50:  #f8f9fb;
+  --color-gray-100: #f1f3f6;
+  --color-gray-200: #e2e6ec;
+  --color-gray-300: #cdd3dd;
+  --color-gray-400: #a7afbd;
+  --color-gray-500: #7f8896;
+  --color-gray-600: #5f6572;
+  --color-gray-700: #3f434d;
+  --color-gray-800: #2a2d34;
+  --color-gray-900: #1a1c20;
+
+  --color-success: #3bb273;
+  --color-warning: #f5a623;
+  --color-danger:  #e74c3c;
+
+
+  /* ──────── TYPOGRAPHY ──────── */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+
+  /* ──────── SPACING ──────── */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+
+
+  /* ──────── BORDER RADIUS ──────── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+
+
+  /* ──────── SHADOWS ──────── */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.15);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.2);
+
+
+  /* ──────── OPACITY ──────── */
+  --opacity-0: 0;
+  --opacity-50: 0.5;
+  --opacity-100: 1;
+
+
+  /* ──────── TRANSITIONS ──────── */
+  --transition-fast: 120ms;
+  --transition-normal: 200ms;
+  --transition-slow: 350ms;
+
+
+  /* ──────── BREAKPOINTS (Screens) ──────── */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+@layer base {
+    .without_ampm::-webkit-datetime-edit-ampm-field {
+      display: none;
+    }
+
+    input[type="time"]::-webkit-clear-button {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      -o-appearance: none;
+      -ms-appearance: none;
+      appearance: none;
+      margin: -10px;
+    }
+  }

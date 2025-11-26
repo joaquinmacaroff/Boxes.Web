@@ -1,0 +1,18 @@
+@if(visible){
+<div class="fixed inset-0 flex items-center justify-center bg-black/40 z-50">
+  <div class="bg-white p-6 rounded-xl shadow-xl w-80 border border-royal-blue-300">
+    <h3 class="text-xl font-semibold text-royal-blue-800 mb-3">
+      {{ title }}
+    </h3>
+
+    <ng-content></ng-content>
+
+    <button
+      class="mt-6 w-full py-2 bg-royal-blue-600 text-white rounded-lg hover:bg-royal-blue-700"
+      (click)="close()"
+    >
+      Cerrar
+    </button>
+  </div>
+</div>
+}

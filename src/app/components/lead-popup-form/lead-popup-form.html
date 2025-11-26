@@ -1,0 +1,156 @@
+@if(visible){
+
+<div class="fixed inset-0 flex items-center justify-center bg-black/40 z-50 p-4">
+  <div
+    class="bg-white rounded-xl shadow-xl w-full max-w-3xl border border-royal-blue-300 flex flex-col max-h-[90vh]"
+  >
+    <!-- Header -->
+    <div class="p-6 border-b border-royal-blue-200">
+      <h2 class="text-2xl font-semibold text-royal-blue-800">{{ title }}</h2>
+    </div>
+
+    <!-- Scroll content -->
+    <div class="p-6 overflow-y-auto flex-1">
+      @let lead = leadForm();
+      <!-- Aquí va todo el contenido del formulario -->
+      <form (ngSubmit)="createLead(lead)" class="flex flex-col gap-3">
+        <!-- Workshop -->
+        <label class="flex flex-col text-sm">
+          Workshop
+          <select
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.workshop_id"
+            name="workshop"
+            required
+          >
+            @for (item of workshopItems; track item) {
+            <option [ngValue]="item[0]">{{ item[1] }}</option>
+            }
+          </select>
+        </label>
+        <!-- TODO: Improve interface -->
+        <!-- Inicio -->
+        <label class="flex flex-col text-sm">
+          Inicio
+          <input
+            type="datetime-local"
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.start_at"
+            name="startAt"
+            required
+          />
+        </label>
+        <!-- TODO: Improve interface -->
+        <!-- Duración -->
+        <label class="flex flex-col text-sm">
+          Duración Estimada
+          <input
+            type="time"
+            class="border border-royal-blue-300 rounded-lg p-2 without_ampm"
+            [(ngModel)]="lead.duration"
+            name="duration"
+            min="01:00"
+            max="04:00"
+            required
+          />
+        </label>
+
+        <!-- Contacto -->
+        <div class="mt-2 font-semibold">Contacto</div>
+        <label class="flex flex-col text-sm">
+          Nombre
+          <input
+            type="text"
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.contact.name"
+            name="contactName"
+            required
+          />
+        </label>
+        <label class="flex flex-col text-sm">
+          Email
+          <input
+            type="email"
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.contact.email"
+            name="contactEmail"
+            required
+          />
+        </label>
+        <label class="flex flex-col text-sm">
+          Teléfono
+          <input
+            type="text"
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.contact.phone"
+            name="contactPhone"
+          />
+        </label>
+
+        <!-- Vehículo -->
+        <label class="flex items-center mt-2 font-semibold gap-2">
+          <input type="checkbox" (change)="enableVehicle()" />
+          Registrar vehículo
+        </label>
+
+        @if(lead.vehicle) {
+        <label class="flex flex-col text-sm">
+          Marca
+          <input
+            type="text"
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.vehicle.maker"
+            name="maker"
+          />
+        </label>
+        <label class="flex flex-col text-sm">
+          Modelo
+          <input
+            type="text"
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.vehicle.model"
+            name="model"
+          />
+        </label>
+        <label class="flex flex-col text-sm">
+          Año
+          <input
+            type="number"
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.vehicle.year"
+            name="year"
+          />
+        </label>
+        <label class="flex flex-col text-sm">
+          Patente
+          <input
+            type="text"
+            class="border border-royal-blue-300 rounded-lg p-2"
+            [(ngModel)]="lead.vehicle.license_plate"
+            name="plate"
+          />
+        </label>
+        }
+        <!-- Footer con botones fijo (opcional) -->
+        <div class="p-6 border-t border-royal-blue-200 bg-gray-50">
+          <div class="flex gap-4 justify-end">
+            <button
+              type="button"
+              class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300"
+              (click)="close()"
+            >
+              Cancelar
+            </button>
+            <button
+              class="px-6 py-2 bg-royal-blue-600 text-white rounded-lg hover:bg-royal-blue-700"
+              type="submit"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+}
